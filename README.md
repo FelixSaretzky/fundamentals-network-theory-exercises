@@ -15,7 +15,7 @@ Hands-on exercise notebooks for _Fundamentals of Network Theory_ (Prof. Dr. Thom
 3. Solve the tasks and check your results against the target values stated in the notebook.
 4. Export your work often: press `Ctrl+S` (`Cmd+S` on Mac), then open the menu (round button with three lines, top right) → `Export…` → `Python` → `Export notebook source`. Without `Ctrl+S`/`Cmd+S` first, the downloaded file is empty.
 5. The downloaded file is always called `notebook.py`. Rename it, e.g. to `exercise00_<lastname>.py`.
-6. Submit only this `.py` file on Moodle before the deadline announced there: `Add submission`, upload the file, `Save changes`, then `Submit assignment` and confirm. A draft that is never submitted does not count.
+6. Submit only this `.py` file on Moodle before the deadline announced there: `Add submission`, upload the file, tick the submission statement and click `Save changes`. Check that the status reads `Submitted for grading`.
 
 **Requirements and common pitfalls**
 
