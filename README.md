@@ -48,4 +48,4 @@ The site is then available at http://localhost:8000.
 
 ## Credits
 
-Exercise track by [Dr.-Ing. Felix Saretzky](https://felixsaretzky.github.io/). Built with [marimo](https://marimo.io), based on the [marimo-gh-pages-template](https://github.com/marimo-team/marimo-gh-pages-template) (Apache-2.0).
+Exercise track by [Dr. Felix Saretzky](https://felixsaretzky.github.io/). Built with [marimo](https://marimo.io), based on the [marimo-gh-pages-template](https://github.com/marimo-team/marimo-gh-pages-template) (Apache-2.0).
