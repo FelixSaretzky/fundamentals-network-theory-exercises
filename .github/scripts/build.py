@@ -48,8 +48,10 @@ def _export_html_wasm(notebook_path: Path, output_dir: Path, as_app: bool = Fals
     # Convert .py extension to .html for the output file
     output_path: Path = notebook_path.with_suffix(".html")
 
-    # Base command for marimo export
-    cmd: List[str] = ["uvx", "marimo@latest", "export", "html-wasm", "--sandbox"]
+    # Base command for marimo export. marimo is pinned during the semester: a new
+    # version renames the JS files in notebooks/assets, which can break tabs that
+    # students have open while a deploy runs. Update between exercises.
+    cmd: List[str] = ["uvx", "marimo@0.26.0", "export", "html-wasm", "--sandbox"]
 
     # Configure export mode based on whether it's an app or a notebook
     if as_app:
