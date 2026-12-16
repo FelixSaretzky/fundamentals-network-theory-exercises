@@ -20,6 +20,7 @@ The exported files will be placed in the specified output directory (default: _s
 # ]
 # ///
 
+import shutil
 import subprocess
 from typing import List, Union
 from pathlib import Path
@@ -186,6 +187,40 @@ def _export(folder: Path, output_dir: Path, as_app: bool=False) -> List[dict]:
         raise SystemExit(f"{len(notebooks) - len(notebook_data)} notebook(s) in {folder} failed to export")
     return notebook_data
 
+def _copy_slides(folder: Path, output_dir: Path, notebooks_data: List[dict]) -> None:
+    """Copy the session slide decks and link each deck on its exercise card.
+
+    The decks are finished, self-contained HTML files. A deck named
+    slides_exercise_NN.html belongs to the notebook exercise_NN_*.py and adds
+    a "slides_path" to the data of that notebook.
+
+    Args:
+        folder (Path): Path to the folder with the slide decks
+        output_dir (Path): Directory of the exported site
+        notebooks_data (List[dict]): Data of the exported notebooks, extended in place
+
+    Returns:
+        None
+    """
+    if not folder.exists():
+        logger.info(f"No slides directory found: {folder}")
+        return
+
+    target: Path = output_dir / folder.name
+    target.mkdir(parents=True, exist_ok=True)
+
+    for deck in sorted(folder.glob("slides_exercise_*.html")):
+        shutil.copy2(deck, target / deck.name)
+        number = deck.stem.removeprefix("slides_exercise_")
+        cards = [nb for nb in notebooks_data if Path(nb["html_path"]).name.startswith(f"exercise_{number}_")]
+        if not cards:
+            # Fail the deployment instead of publishing a deck that no card links to.
+            raise SystemExit(f"{deck} has no matching notebook exercise_{number}_*.py")
+        for nb in cards:
+            nb["slides_path"] = f"{folder.name}/{deck.name}"
+        logger.info(f"Copied {deck} to {target / deck.name}")
+
+
 def main(
     output_dir: Union[str, Path] = "_site",
     template: Union[str, Path] = "templates/tailwind.html.j2",
@@ -195,7 +230,8 @@ def main(
     This function:
     1. Parses command line arguments
     2. Exports all marimo notebooks in the 'notebooks' and 'apps' directories
-    3. Generates an index.html file that lists all the notebooks
+    3. Copies the slide decks from the 'slides' directory
+    4. Generates an index.html file that lists all the notebooks
 
     Command line arguments:
         --output-dir: Directory where the exported files will be saved (default: _site)
@@ -227,6 +263,9 @@ def main(
     if not notebooks_data and not apps_data:
         logger.warning("No notebooks or apps found!")
         return
+
+    # Copy the session slide decks and link them on the exercise cards
+    _copy_slides(Path("slides"), output_dir, notebooks_data)
 
     # Generate the index.html file that lists all notebooks and apps
     _generate_index(output_dir=output_dir, notebooks_data=notebooks_data, apps_data=apps_data, template_file=template_file)

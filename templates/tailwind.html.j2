@@ -28,8 +28,11 @@
         <!-- {{ notebook.display_name }} Notebook -->
         <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
           <div class="bg-gray-200 p-3 font-semibold">{{ notebook.display_name }}</div>
-          <div class="p-4">
+          <div class="p-4 flex flex-wrap gap-2">
             <a href="{{ notebook.html_path }}" class="inline-block bg-teal-700 hover:bg-teal-800 text-white py-1 px-3 rounded transition-colors">Open Notebook</a>
+            {% if notebook.slides_path %}
+            <a href="{{ notebook.slides_path }}" target="_blank" class="inline-block border border-teal-700 text-teal-700 hover:bg-teal-50 py-1 px-3 rounded transition-colors">Slides</a>
+            {% endif %}
           </div>
         </div>
         {% endfor %}

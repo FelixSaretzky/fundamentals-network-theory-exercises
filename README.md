@@ -4,7 +4,7 @@ Hands-on exercise notebooks for _Fundamentals of Network Theory_ (Prof. Dr. Thom
 
 **Open the exercises: https://felixsaretzky.github.io/fundamentals-network-theory-exercises/**
 
-> **Status:** Exercises 0, 1, 2, 3 and 4 are online.
+> **Status:** Exercises 0, 1, 2, 3 and 4 are online. The session slides of Exercises 2, 3 and 4 are linked on their cards.
 >
 > Data of Exercises 1 to 3: see `notebooks/public/DATA_SOURCES.md` (Enron email network, MITRE ATT&CK ©2026 The MITRE Corporation; Internet AS graph from SNAP, western US power grid; Zachary's karate club).
 
@@ -32,9 +32,10 @@ Hands-on exercise notebooks for _Fundamentals of Network Theory_ (Prof. Dr. Thom
 | `notebooks/`                   | Exercise notebooks, exported in edit mode                                  |
 | `apps/`                        | Lecture demos, exported in run mode (code hidden)                          |
 | `notebooks/public/`, `apps/public/` | Data and assets, loaded via `mo.notebook_location() / "public" / "file"` |
+| `slides/`                      | Session slide decks, finished HTML files. `slides_exercise_NN.html` gets a "Slides" button on the card of `exercise_NN_*.py` |
 | `examples/`                    | Generic marimo template examples, not published (the build only reads `notebooks/` and `apps/`) |
 | `templates/tailwind.html.j2`   | Index page (title, logos, texts)                                           |
-| `.github/scripts/build.py`     | Exports all notebooks to WebAssembly and generates the index page          |
+| `.github/scripts/build.py`     | Exports all notebooks to WebAssembly, copies the slide decks and generates the index page |
 | `.github/workflows/deploy.yml` | Builds and deploys to GitHub Pages on every push to `main`                 |
 
 ## Local preview
